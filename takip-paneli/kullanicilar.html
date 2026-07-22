@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<!-- Is Paneli - v0.5 - Users page.
+     ADMIN only: the API enforces the role; this page also redirects
+     non-admin users to the home page. -->
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="app.title"></title>
+
+  <link rel="stylesheet" href="temel.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1 class="app-title"><img class="logo" src="logo.svg" alt=""><span data-i18n="app.title"></span></h1>
+    <nav class="app-nav">
+      <a href="anasayfa.html" data-i18n="nav.home"></a>
+      <a href="stoklar.html" data-i18n="nav.stocks"></a>
+      <a href="siparisler.html" data-i18n="nav.orders"></a>
+      <a href="urunler.html" data-i18n="nav.products"></a>
+      <a href="kullanicilar.html" class="active" data-role="ADMIN" data-i18n="nav.users"></a>
+    </nav>
+    <button type="button" class="theme-toggle"></button>
+    <button type="button" class="logout-btn" data-i18n="nav.logout"></button>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Add button on the top right (admin only) -->
+    <div class="toolbar">
+      <div class="toolbar-buttons">
+        <button type="button" id="btn-add" class="btn-primary" data-i18n="users.add"></button>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2 data-i18n="users.title"></h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="users.name"></th>
+              <th data-i18n="users.username"></th>
+              <th data-i18n="users.role"></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Window: add user -->
+  <div class="modal-overlay" id="modal-add">
+    <div class="modal">
+      <h2 data-i18n="users.add"></h2>
+
+      <div class="form-field">
+        <label for="add-name" data-i18n="users.name"></label>
+        <input type="text" id="add-name">
+      </div>
+      <div class="form-field">
+        <label for="add-username" data-i18n="users.username"></label>
+        <input type="text" id="add-username">
+      </div>
+      <div class="form-field">
+        <label for="add-password" data-i18n="users.password"></label>
+        <input type="password" id="add-password" autocomplete="new-password">
+      </div>
+      <div class="form-field">
+        <label for="add-role" data-i18n="users.role"></label>
+        <select id="add-role"></select>
+      </div>
+
+      <span class="form-error" id="add-error"></span>
+
+      <div class="modal-actions">
+        <button type="button" id="add-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="add-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: edit user (name, username, role, password, active/passive, delete) -->
+  <div class="modal-overlay" id="modal-edit">
+    <div class="modal">
+      <h2 data-i18n="common.edit"></h2>
+
+      <div class="form-field">
+        <label for="edit-name" data-i18n="users.name"></label>
+        <input type="text" id="edit-name">
+      </div>
+      <div class="form-field">
+        <label for="edit-username" data-i18n="users.username"></label>
+        <input type="text" id="edit-username">
+      </div>
+      <div class="form-field">
+        <label for="edit-password" data-i18n="users.password"></label>
+        <input type="password" id="edit-password" autocomplete="new-password">
+      </div>
+      <div class="form-field">
+        <label for="edit-role" data-i18n="users.role"></label>
+        <select id="edit-role"></select>
+      </div>
+      <div class="form-field">
+        <label for="edit-state" data-i18n="users.state"></label>
+        <select id="edit-state"></select>
+      </div>
+
+      <span class="form-error" id="edit-error"></span>
+
+      <div class="modal-actions">
+        <!-- Permanent delete lives inside the edit window; hidden for the admin's own account -->
+        <button type="button" id="edit-delete" class="btn-danger to-left" data-i18n="common.delete"></button>
+        <button type="button" id="edit-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="edit-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: delete confirmation -->
+  <div class="modal-overlay" id="modal-delete">
+    <div class="modal">
+      <h2 data-i18n="common.delete"></h2>
+      <p data-i18n="users.confirm_delete"></p>
+      <div class="modal-actions">
+        <button type="button" id="delete-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="delete-apply" class="btn-danger" data-i18n="common.delete"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sozluk.js"></script>
+  <script src="cihaz.js"></script>
+  <script src="tema.js"></script>
+  <script src="ortak.js"></script>
+  <script src="ornek-veri.js"></script>
+  <script src="kullanicilar.js"></script>
+</body>
+</html>

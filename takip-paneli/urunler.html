@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!-- Is Paneli - v0.5 - Products page.
+     Products and stocks are fully independent tables: no relation, no sync. -->
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="app.title"></title>
+
+  <link rel="stylesheet" href="temel.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1 class="app-title"><img class="logo" src="logo.svg" alt=""><span data-i18n="app.title"></span></h1>
+    <nav class="app-nav">
+      <a href="anasayfa.html" data-i18n="nav.home"></a>
+      <a href="stoklar.html" data-i18n="nav.stocks"></a>
+      <a href="siparisler.html" data-i18n="nav.orders"></a>
+      <a href="urunler.html" class="active" data-i18n="nav.products"></a>
+      <a href="kullanicilar.html" data-role="ADMIN" data-i18n="nav.users"></a>
+    </nav>
+    <button type="button" class="theme-toggle"></button>
+    <button type="button" class="logout-btn" data-i18n="nav.logout"></button>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Top bar (not a section): search + two filters; add + print on the right -->
+    <div class="toolbar">
+      <div class="form-field">
+        <label for="filter-search" data-i18n="products.search"></label>
+        <input type="text" id="filter-search">
+      </div>
+      <div class="form-field">
+        <label for="filter-heat" data-i18n="products.heat"></label>
+        <select id="filter-heat"></select>
+      </div>
+      <div class="form-field">
+        <label for="filter-paint" data-i18n="products.paint"></label>
+        <select id="filter-paint"></select>
+      </div>
+
+      <div class="toolbar-buttons">
+        <!-- Both admin only. -->
+        <button type="button" id="btn-add" class="btn-primary" data-role="ADMIN" data-i18n="products.add"></button>
+        <button type="button" id="btn-print" data-role="ADMIN" data-i18n="common.print"></button>
+      </div>
+    </div>
+
+    <!-- Section 1: products -->
+    <section class="section">
+      <h2 data-i18n="products.title"></h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="products.photo"></th>
+              <th data-i18n="products.code"></th>
+              <th data-i18n="products.name"></th>
+              <th data-i18n="products.quantity"></th>
+              <th data-i18n="products.quality"></th>
+              <th data-i18n="products.heat"></th>
+              <th data-i18n="products.paint"></th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 2: recent movements -->
+    <section class="section">
+      <h2 data-i18n="common.recent_movements"></h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="common.date"></th>
+              <th data-i18n="common.user"></th>
+              <th data-i18n="common.action"></th>
+            </tr>
+          </thead>
+          <tbody id="movements-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button type="button" id="movements-prev" data-i18n="common.prev_page"></button>
+        <span class="page-info" id="movements-page-info"></span>
+        <button type="button" id="movements-next" data-i18n="common.next_page"></button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Window: quantity change (both roles); amount and reason are both required -->
+  <div class="modal-overlay" id="modal-qty">
+    <div class="modal">
+      <h2 id="qty-modal-title"></h2>
+
+      <div class="form-field">
+        <label for="qty-amount" data-i18n="products.amount_label"></label>
+        <input type="text" id="qty-amount" inputmode="numeric">
+        <span class="field-error" data-i18n="validation.required_field"></span>
+      </div>
+      <div class="form-field">
+        <label for="qty-reason" data-i18n="products.reason_label"></label>
+        <input type="text" id="qty-reason">
+        <span class="field-error" data-i18n="validation.required_field"></span>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="qty-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="qty-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: add product (admin only) -->
+  <div class="modal-overlay" id="modal-add">
+    <div class="modal">
+      <h2 data-i18n="products.add"></h2>
+
+      <div class="form-field">
+        <label for="add-code" data-i18n="products.code_label"></label>
+        <input type="text" id="add-code">
+      </div>
+      <div class="form-field">
+        <label for="add-name" data-i18n="products.name_label"></label>
+        <input type="text" id="add-name">
+      </div>
+      <div class="form-field">
+        <label for="add-quantity" data-i18n="products.quantity_label"></label>
+        <input type="text" id="add-quantity" inputmode="numeric">
+      </div>
+      <div class="form-field">
+        <label for="add-quality" data-i18n="products.quality"></label>
+        <select id="add-quality"></select>
+      </div>
+      <div class="form-field">
+        <label for="add-price" data-i18n="products.price_label"></label>
+        <input type="text" id="add-price">
+      </div>
+      <div class="form-field">
+        <label for="add-heat" data-i18n="products.heat"></label>
+        <select id="add-heat"></select>
+      </div>
+      <div class="form-field">
+        <label for="add-paint" data-i18n="products.paint"></label>
+        <select id="add-paint"></select>
+      </div>
+      <div class="form-field">
+        <label for="add-photo" data-i18n="products.photo"></label>
+        <input type="file" id="add-photo" accept="image/*">
+      </div>
+
+      <span class="form-error" id="add-error"></span>
+
+      <div class="modal-actions">
+        <button type="button" id="add-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="add-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: edit product (admin only).
+       Fields per spec: code, quantity, quality, price, heat, paint. -->
+  <div class="modal-overlay" id="modal-edit">
+    <div class="modal">
+      <h2 data-i18n="common.edit"></h2>
+
+      <div class="form-field">
+        <label for="edit-code" data-i18n="products.code_label"></label>
+        <input type="text" id="edit-code">
+      </div>
+      <div class="form-field">
+        <label for="edit-quantity" data-i18n="products.quantity_label"></label>
+        <input type="text" id="edit-quantity" inputmode="numeric">
+      </div>
+      <div class="form-field">
+        <label for="edit-quality" data-i18n="products.quality"></label>
+        <select id="edit-quality"></select>
+      </div>
+      <div class="form-field">
+        <label for="edit-price" data-i18n="products.price_label"></label>
+        <input type="text" id="edit-price">
+      </div>
+      <div class="form-field">
+        <label for="edit-heat" data-i18n="products.heat"></label>
+        <select id="edit-heat"></select>
+      </div>
+      <div class="form-field">
+        <label for="edit-paint" data-i18n="products.paint"></label>
+        <select id="edit-paint"></select>
+      </div>
+
+      <span class="form-error" id="edit-error"></span>
+
+      <div class="modal-actions">
+        <button type="button" id="edit-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="edit-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: delete confirmation (admin only) -->
+  <div class="modal-overlay" id="modal-delete">
+    <div class="modal">
+      <h2 data-i18n="common.delete"></h2>
+      <p data-i18n="products.confirm_delete"></p>
+      <div class="modal-actions">
+        <button type="button" id="delete-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="delete-apply" class="btn-danger" data-i18n="common.delete"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sozluk.js"></script>
+  <script src="cihaz.js"></script>
+  <script src="tema.js"></script>
+  <script src="ortak.js"></script>
+  <script src="ornek-veri.js"></script>
+  <script src="urunler.js"></script>
+</body>
+</html>

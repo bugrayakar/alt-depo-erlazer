@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!-- Is Paneli - v0.5 - Home page -->
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="app.title"></title>
+
+  <link rel="stylesheet" href="temel.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1 class="app-title"><img class="logo" src="logo.svg" alt=""><span data-i18n="app.title"></span></h1>
+    <nav class="app-nav">
+      <a href="anasayfa.html" class="active" data-i18n="nav.home"></a>
+      <a href="stoklar.html" data-i18n="nav.stocks"></a>
+      <a href="siparisler.html" data-i18n="nav.orders"></a>
+      <a href="urunler.html" data-i18n="nav.products"></a>
+      <a href="kullanicilar.html" data-role="ADMIN" data-i18n="nav.users"></a>
+    </nav>
+    <button type="button" class="theme-toggle"></button>
+    <button type="button" class="logout-btn" data-i18n="nav.logout"></button>
+  </header>
+
+  <main class="app-main">
+    <div class="home-grid">
+
+      <!-- Top-left: NEW -->
+      <section class="panel" id="panel-new">
+        <div class="panel-header">
+          <h2 data-i18n="order_status.NEW"></h2>
+          <span class="panel-count"></span>
+          <a class="panel-all" href="siparisler.html?status=NEW" data-i18n="common.all"></a>
+        </div>
+        <div class="panel-cols-header cols-order">
+          <span data-i18n="home.col_company"></span>
+          <span data-i18n="home.col_product"></span>
+          <span data-i18n="home.col_thickness"></span>
+          <span data-i18n="home.col_quantity"></span>
+        </div>
+        <ul class="panel-list"></ul>
+      </section>
+
+      <!-- Top-right: READY -->
+      <section class="panel" id="panel-ready">
+        <div class="panel-header">
+          <h2 data-i18n="order_status.READY"></h2>
+          <span class="panel-count"></span>
+          <a class="panel-all" href="siparisler.html?status=READY" data-i18n="common.all"></a>
+        </div>
+        <div class="panel-cols-header cols-order">
+          <span data-i18n="home.col_company"></span>
+          <span data-i18n="home.col_product"></span>
+          <span data-i18n="home.col_thickness"></span>
+          <span data-i18n="home.col_quantity"></span>
+        </div>
+        <ul class="panel-list"></ul>
+      </section>
+
+      <!-- Bottom-left: PREPARING -->
+      <section class="panel" id="panel-preparing">
+        <div class="panel-header">
+          <h2 data-i18n="order_status.PREPARING"></h2>
+          <span class="panel-count"></span>
+          <a class="panel-all" href="siparisler.html?status=PREPARING" data-i18n="common.all"></a>
+        </div>
+        <div class="panel-cols-header cols-order">
+          <span data-i18n="home.col_company"></span>
+          <span data-i18n="home.col_product"></span>
+          <span data-i18n="home.col_thickness"></span>
+          <span data-i18n="home.col_quantity"></span>
+        </div>
+        <ul class="panel-list"></ul>
+      </section>
+
+      <!-- Bottom-right: critical stock, links to the Stocks page -->
+      <section class="panel" id="panel-critical">
+        <div class="panel-header critical">
+          <h2 data-i18n="home.critical_stock"></h2>
+          <span class="panel-count"></span>
+          <a class="panel-all" href="stoklar.html" data-i18n="common.all"></a>
+        </div>
+        <div class="panel-cols-header cols-stock">
+          <span data-i18n="home.col_quality"></span>
+          <span data-i18n="home.col_thickness"></span>
+          <span data-i18n="home.col_quantity"></span>
+        </div>
+        <ul class="panel-list"></ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="sozluk.js"></script>
+  <script src="cihaz.js"></script>
+  <script src="tema.js"></script>
+  <script src="ortak.js"></script>
+  <script src="ornek-veri.js"></script>
+  <script src="anasayfa.js"></script>
+</body>
+</html>

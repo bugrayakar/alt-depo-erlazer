@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<!-- Is Paneli - v0.5 - Orders page -->
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n-title="app.title"></title>
+
+  <link rel="stylesheet" href="temel.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1 class="app-title"><img class="logo" src="logo.svg" alt=""><span data-i18n="app.title"></span></h1>
+    <nav class="app-nav">
+      <a href="anasayfa.html" data-i18n="nav.home"></a>
+      <a href="stoklar.html" data-i18n="nav.stocks"></a>
+      <a href="siparisler.html" class="active" data-i18n="nav.orders"></a>
+      <a href="urunler.html" data-i18n="nav.products"></a>
+      <a href="kullanicilar.html" data-role="ADMIN" data-i18n="nav.users"></a>
+    </nav>
+    <button type="button" class="theme-toggle"></button>
+    <button type="button" class="logout-btn" data-i18n="nav.logout"></button>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Top bar (not a section): filters + actions -->
+    <div class="toolbar">
+      <div class="form-field">
+        <label for="filter-text" data-i18n="orders.filter_company_product"></label>
+        <input type="text" id="filter-text">
+      </div>
+      <div class="form-field">
+        <label for="filter-status" data-i18n="orders.status"></label>
+        <select id="filter-status"></select>
+      </div>
+      <div class="form-field">
+        <label for="filter-start" data-i18n="orders.start_date"></label>
+        <input type="date" id="filter-start">
+      </div>
+      <div class="form-field">
+        <label for="filter-end" data-i18n="orders.end_date"></label>
+        <input type="date" id="filter-end">
+      </div>
+      <div class="form-field">
+        <label>&nbsp;</label>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" id="filter-clear" data-i18n="common.clear"></button>
+          <button type="button" id="filter-apply" class="btn-primary" data-i18n="common.apply"></button>
+        </div>
+      </div>
+
+      <div class="toolbar-buttons">
+        <!-- Print (admin only): Word output of the active list -->
+        <button type="button" id="btn-print" data-role="ADMIN" data-i18n="common.print"></button>
+        <button type="button" id="btn-new-order" class="btn-primary" data-i18n="orders.new_order"></button>
+      </div>
+    </div>
+
+    <!-- Section 1: active orders -->
+    <section class="section">
+      <h2 data-i18n="orders.active_title"></h2>
+      <div id="active-orders"></div>
+    </section>
+
+    <!-- Section 2: recent movements -->
+    <section class="section">
+      <h2 data-i18n="common.recent_movements"></h2>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th data-i18n="common.date"></th>
+              <th data-i18n="common.user"></th>
+              <th data-i18n="common.action"></th>
+            </tr>
+          </thead>
+          <tbody id="movements-tbody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button type="button" id="movements-prev" data-i18n="common.prev_page"></button>
+        <span id="movements-page-info"></span>
+        <button type="button" id="movements-next" data-i18n="common.next_page"></button>
+      </div>
+    </section>
+
+    <!-- Section 3: archive (delivered orders), own print button -->
+    <section class="section">
+      <div class="section-header">
+        <h2 data-i18n="orders.archive_title"></h2>
+        <button type="button" id="btn-print-archive" data-role="ADMIN" data-i18n="common.print"></button>
+      </div>
+      <div id="archive-orders"></div>
+    </section>
+
+  </main>
+
+  <!-- Window: create / edit order -->
+  <div class="modal-overlay" id="modal-order">
+    <div class="modal modal-wide">
+      <h2 id="order-modal-title"></h2>
+
+      <div class="form-field">
+        <label for="order-company" data-i18n="orders.company"></label>
+        <input type="text" id="order-company">
+      </div>
+      <div class="form-field">
+        <label for="order-product" data-i18n="orders.product"></label>
+        <input type="text" id="order-product">
+      </div>
+      <div class="form-field">
+        <label for="order-quality" data-i18n="orders.quality"></label>
+        <select id="order-quality"></select>
+      </div>
+      <div class="form-field">
+        <label for="order-thickness" data-i18n="orders.thickness"></label>
+        <input type="text" id="order-thickness" inputmode="decimal">
+      </div>
+      <div class="form-field">
+        <label for="order-size" data-i18n="orders.size"></label>
+        <input type="text" id="order-size">
+      </div>
+      <div class="form-field">
+        <label for="order-quantity" data-i18n="orders.quantity"></label>
+        <input type="text" id="order-quantity" inputmode="numeric">
+      </div>
+      <div class="form-field">
+        <label for="order-price" data-i18n="orders.price"></label>
+        <input type="text" id="order-price">
+      </div>
+      <div class="form-field">
+        <label for="order-note" data-i18n="orders.note"></label>
+        <textarea id="order-note"></textarea>
+      </div>
+      <div class="form-field">
+        <label for="order-file" data-i18n="orders.file"></label>
+        <input type="file" id="order-file" accept=".dxf,.pdf" multiple>
+      </div>
+
+      <span class="form-error" id="order-error"></span>
+
+      <div class="modal-actions">
+        <button type="button" id="order-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="order-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: note display -->
+  <div class="modal-overlay" id="modal-note">
+    <div class="modal">
+      <h2 data-i18n="orders.note"></h2>
+      <p id="note-text"></p>
+      <div class="modal-actions">
+        <button type="button" id="note-close" data-i18n="common.close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: stock deduction -->
+  <div class="modal-overlay" id="modal-deduction">
+    <div class="modal">
+      <h2 data-i18n="orders.deduction"></h2>
+
+      <div class="form-field">
+        <label for="ded-quality" data-i18n="orders.deduction_quality"></label>
+        <select id="ded-quality"></select>
+      </div>
+      <div class="form-field">
+        <label for="ded-thickness" data-i18n="orders.deduction_thickness"></label>
+        <input type="text" id="ded-thickness" inputmode="decimal">
+      </div>
+      <div class="form-field">
+        <label for="ded-size" data-i18n="orders.deduction_size"></label>
+        <input type="text" id="ded-size">
+      </div>
+      <div class="form-field">
+        <label for="ded-quantity" data-i18n="orders.deduction_quantity"></label>
+        <input type="text" id="ded-quantity" inputmode="numeric">
+      </div>
+
+      <span class="form-error" id="ded-error"></span>
+
+      <div class="modal-actions">
+        <button type="button" id="ded-skip" class="to-left" data-i18n="orders.no_deduction"></button>
+        <button type="button" id="ded-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="ded-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: delete confirmation -->
+  <div class="modal-overlay" id="modal-delete">
+    <div class="modal">
+      <h2 data-i18n="common.delete"></h2>
+      <p data-i18n="orders.confirm_delete"></p>
+      <div class="modal-actions">
+        <button type="button" id="delete-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="delete-apply" class="btn-danger" data-i18n="common.delete"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: print date range (asked for both active and archive outputs) -->
+  <div class="modal-overlay" id="modal-print">
+    <div class="modal">
+      <h2 data-i18n="common.print"></h2>
+
+      <div class="form-field">
+        <label for="print-from" data-i18n="orders.start_date"></label>
+        <input type="date" id="print-from">
+      </div>
+      <div class="form-field">
+        <label for="print-to" data-i18n="orders.end_date"></label>
+        <input type="date" id="print-to">
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="print-cancel" data-i18n="common.cancel"></button>
+        <button type="button" id="print-apply" class="btn-primary" data-i18n="common.apply"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Window: dated attachment list ("Dosyalar (N)") -->
+  <div class="modal-overlay" id="modal-files">
+    <div class="modal">
+      <h2 data-i18n="orders.files_title"></h2>
+      <ul class="quality-list" id="files-list"></ul>
+      <div class="modal-actions">
+        <button type="button" id="files-close" data-i18n="common.close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="sozluk.js"></script>
+  <script src="cihaz.js"></script>
+  <script src="tema.js"></script>
+  <script src="ortak.js"></script>
+  <script src="ornek-veri.js"></script>
+  <script src="siparisler.js"></script>
+</body>
+</html>

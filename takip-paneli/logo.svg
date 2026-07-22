@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Is Paneli - v0.5 - placeholder logo.
+     Replace this file with the company logo; the UI references it as
+     assets/logo.svg at 28x28. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#1f4e8c"/>
+  <rect x="14" y="34" width="10" height="16" rx="2" fill="#ffffff"/>
+  <rect x="27" y="24" width="10" height="26" rx="2" fill="#ffffff"/>
+  <rect x="40" y="14" width="10" height="36" rx="2" fill="#ffffff"/>
+</svg>
